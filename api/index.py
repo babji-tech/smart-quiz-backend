@@ -51,7 +51,7 @@ help_llm = ChatGoogleGenerativeAI(
 # API Endpoint
 @app.post("/help_ai")
 async def help_agent_example1(req:HelpRequestBodyAI):
-    prompt = f"You are expert in {req.subject}, please give answer in one sentence, please dont give direct answer, {req.prompt}"
+    prompt = f"You are expert in {req.subject}, please give answer in one sentence, please dont include direct answer the response, {req.prompt}"
     response = help_llm.invoke(prompt)
     print(response)
     return ResponseBodyAI(response= response.content[0]["text"]) # type: ignore
